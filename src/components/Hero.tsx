@@ -13,6 +13,17 @@ const item = {
 }
 
 export default function Hero(){
+  const [isScrolled, setIsScrolled] = React.useState(false)
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id)
     if (el) {
@@ -22,21 +33,48 @@ export default function Hero(){
     }
   }
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    e.currentTarget.style.setProperty('--mouse-x', `${x}px`)
+    e.currentTarget.style.setProperty('--mouse-y', `${y}px`)
+  }
+
+  const buttonClass = "inline-block bg-gray-800 text-white px-5 py-3 rounded-md text-sm md:text-base transition-all duration-300 hover:bg-gray-700 hover:scale-105 hover:shadow-lg relative overflow-hidden"
+  const spotlightStyle: React.CSSProperties = {
+    background: 'radial-gradient(circle 80px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(158, 56, 56, 0.51), transparent), rgb(59, 64, 134)',
+    position: 'relative',
+  } as React.CSSProperties & { '--mouse-x'?: string; '--mouse-y'?: string }
+
   return (
     <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="pt-12 pb-12 text-center">
       <TypewriterHeading texts={["Hi, I'm Gareth, BSc", 'Software Developer']} />
       
       <motion.div variants={item} className="mt-6 flex items-center justify-center gap-3">
-          <a href="https://github.com/GarethLW" target="_blank" rel="noopener noreferrer" className="inline-block bg-gray-800 text-white px-4 py-2 rounded">GitHub</a>
-          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-blue-600 text-white px-5 py-3 rounded-md text-sm md:text-base">Resume</a>
+          <a href="https://github.com/GarethLW" target="_blank" rel="noopener noreferrer" className={buttonClass} onMouseMove={handleMouseMove} style={spotlightStyle as any}>GitHub</a>
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className={buttonClass} onMouseMove={handleMouseMove} style={spotlightStyle as any}>Resume</a>
+          <button onClick={() => scrollTo('projects')} className={buttonClass} onMouseMove={handleMouseMove} style={spotlightStyle as any}>Projects</button>
         </motion.div>
 
         {/* Scroll indicator */}
         <motion.div variants={item} className="mt-10 flex flex-col items-center justify-center gap-1">
-          <button onClick={() => scrollTo('about')} aria-label="Scroll to about" title="Scroll to about" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/20 text-white/90 backdrop-blur-sm shadow-md animate-bounce">
+          <button onClick={() => scrollTo('about')} aria-label="Scroll to about" title="Scroll to about" className={`inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/20 text-white/90 backdrop-blur-sm shadow-md hover:bg-white/30 transition-all duration-300 animate-bounce ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-arrow-down">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </button>
+        </motion.div>
+        <motion.div animate={isScrolled ? { opacity: 1, pointerEvents: 'auto' } : { opacity: 0, pointerEvents: 'none' }} transition={{ duration: 0.3 }} className="fixed bottom-8 right-8 z-50">
+          <button onClick={() => scrollToTop()} aria-label="Scroll to top" title="Scroll to top" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/20 text-white/90 backdrop-blur-sm shadow-md hover:bg-white/30 transition-all duration-300 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-arrow-up">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
             </svg>
           </button>
         </motion.div>

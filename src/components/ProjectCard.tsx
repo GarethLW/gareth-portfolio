@@ -1,8 +1,9 @@
 import React from 'react'
 
-export default function ProjectCard({title, description, github, link}:{title:string, description:string, github?:string, link?:string}){
+export default function ProjectCard({title, description, github, link, image}:{title:string, description:string, github?:string, link?:string, image?:string}){
   return (
-    <article className="border rounded p-4 shadow-sm bg-white flex flex-col">
+    <article className="border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
+      {image && <img src={image} alt={title} className="w-full h-48 object-cover rounded mb-3" />}
       <h3 className="font-semibold">{title}</h3>
       <p className="mt-2 text-sm text-gray-600 flex-1">{description}</p>
       <div className="mt-4 flex gap-3">

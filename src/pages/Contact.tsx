@@ -19,19 +19,18 @@ function generateEmail() {
 }
 
 export default function Contact(){
-  const [email, setEmail] = React.useState('')
-
-  React.useEffect(() => {
-    setEmail(generateEmail())
-  }, [])
+  const email = React.useMemo(() => generateEmail(), [])
 
   return (
     <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
       <motion.h2 variants={item} className="text-2xl font-bold">Contact</motion.h2>
       <motion.p variants={item} className="mt-4 text-gray-600">
-        You can reach me at <strong>{email || 'loading...'}</strong>
+        You can reach me at <strong>{email}</strong>
         {email && (
-          <a href={`mailto:${email}`} className="ml-2 text-blue-600 hover:underline">
+          <a 
+            href={`mailto:${email}`}
+            className="ml-2 text-blue-600 hover:underline"
+          >
             (send email)
           </a>
         )}
