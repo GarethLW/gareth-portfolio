@@ -1,5 +1,6 @@
 import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { SiKubernetes, SiAwslambda, SiMongodb } from 'react-icons/si'
 import {
   faReact,
   faNodeJs,
@@ -70,7 +71,10 @@ const techIcons: Record<string, any> = {
   Firefox: faFirefox,
   Edge: faEdge,
   StackOverflow: faStackOverflow,
-  Azure: faMicrosoft
+  Azure: faMicrosoft,
+  Kubernetes: SiKubernetes,
+  Lambda: SiAwslambda,
+  MongoDB: SiMongodb
 }
 
 export default function ProjectCard({title, description, github, link, image, technologies}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[]}){
@@ -82,7 +86,11 @@ export default function ProjectCard({title, description, github, link, image, te
         <div className="mt-2 flex flex-wrap gap-2">
           {technologies.map(tech => (
             <span key={tech} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded flex items-center gap-1">
-              {techIcons[tech] && <FontAwesomeIcon icon={techIcons[tech]} className="text-lg" title={tech} />}
+              {techIcons[tech] && (
+                tech === 'Kubernetes' || tech === 'Lambda' || tech === 'MongoDB' ? 
+                  React.createElement(techIcons[tech], { className: 'text-lg', title: tech }) :
+                  <FontAwesomeIcon icon={techIcons[tech]} className="text-lg" title={tech} />
+              )}
               {tech}
             </span>
           ))}
