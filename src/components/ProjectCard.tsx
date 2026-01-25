@@ -1,10 +1,93 @@
 import React from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faReact,
+  faNodeJs,
+  faPython,
+  faDocker,
+  faAws,
+  faJs,
+  faGithub,
+  faHtml5,
+  faCss3Alt,
+  faGitAlt,
+  faLinux,
+  faMicrosoft,
+  faNpm,
+  faSass,
+  faVuejs,
+  faAngular,
+  faBootstrap,
+  faPhp,
+  faJava,
+  faSwift,
+  faAndroid,
+  faApple,
+  faFigma,
+  faGitlab,
+  faSlack,
+  faTrello,
+  faWindows,
+  faYarn,
+  faGoogle,
+  faChrome,
+  faFirefox,
+  faEdge,
+  faStackOverflow
+} from '@fortawesome/free-brands-svg-icons'
 
-export default function ProjectCard({title, description, github, link, image}:{title:string, description:string, github?:string, link?:string, image?:string}){
+const techIcons: Record<string, any> = {
+  React: faReact,
+  'Node.js': faNodeJs,
+  Python: faPython,
+  Docker: faDocker,
+  AWS: faAws,
+  JavaScript: faJs,
+  GitHub: faGithub,
+  HTML5: faHtml5,
+  CSS3: faCss3Alt,
+  Git: faGitAlt,
+  Linux: faLinux,
+  Microsoft: faMicrosoft,
+  NPM: faNpm,
+  Sass: faSass,
+  Vue: faVuejs,
+  Angular: faAngular,
+  Bootstrap: faBootstrap,
+  PHP: faPhp,
+  Java: faJava,
+  Swift: faSwift,
+  Android: faAndroid,
+  Apple: faApple,
+  Figma: faFigma,
+  GitLab: faGitlab,
+  Slack: faSlack,
+  Trello: faTrello,
+  Windows: faWindows,
+  Yarn: faYarn,
+  Google: faGoogle,
+  Chrome: faChrome,
+  Firefox: faFirefox,
+  Edge: faEdge,
+  StackOverflow: faStackOverflow,
+  Azure: faMicrosoft
+}
+
+export default function ProjectCard({title, description, github, link, image, technologies}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[]}){
   return (
     <article className="border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
       {image && <img src={image} alt={title} className="w-full h-48 object-cover rounded mb-3" />}
       <h3 className="font-semibold">{title}</h3>
+      {technologies && technologies.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {technologies.map(tech => (
+            <span key={tech} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded flex items-center gap-1">
+              {techIcons[tech] && <FontAwesomeIcon icon={techIcons[tech]} className="text-lg" title={tech} />}
+              {tech}
+            </span>
+          ))}
+        </div>
+      )}
       <p className="mt-2 text-sm text-gray-600 flex-1">{description}</p>
       <div className="mt-4 flex gap-3">
         {github && (

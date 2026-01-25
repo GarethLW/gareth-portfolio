@@ -21,9 +21,9 @@ const item = {
 
 export default function Projects(){
   const sample = [
-    {title: 'Portfolio', description: 'This site. Responsive portfolio built with React and Tailwind. Hosted on Vercel', github: 'https://github.com/GarethLW/gareth-portfolio', link: 'https://gareth-portfolio.vercel.app/', image: portfolioImg},
-    {title: 'Note Taking App', description: 'Deployed on Kubernetes. React, Node.js, MongoDB database. Docker. Horizontal Pod Autoscalers (HPA)', github: 'https://github.com/GarethLW/azurekubeapp', link: 'https://youtu.be/2N6ibsHrzoA', image: notesAppImg},
-    {title: 'Langchain App', description: 'Python Lambda, LangChain with OpenAI backend, HTML/JS frontend on S3, deployed via GitHub Actions to AWS with infrastructure-as-code (SAM).', github: 'https://github.com/GarethLW/lambda-langchain', link: 'http://langchain-ui-garethlw.s3-website.ca-west-1.amazonaws.com', image: langchainAppImg}
+    {title: 'Portfolio', description: 'This site. Responsive portfolio built with React and Tailwind. Hosted on Vercel', github: 'https://github.com/GarethLW/gareth-portfolio', link: 'https://gareth-portfolio.vercel.app/', image: portfolioImg, technologies: ['React', 'JavaScript', 'CSS3']},
+    {title: 'Note Taking App', description: 'Deployed on Azure with Kubernetes. React, Node.js, MongoDB database. Docker. Horizontal Pod Autoscalers (HPA)', github: 'https://github.com/GarethLW/azurekubeapp', link: 'https://youtu.be/2N6ibsHrzoA', image: notesAppImg, technologies: ['React', 'Node.js', 'MongoDB', 'Docker', 'Kubernetes', 'Azure']},
+    {title: 'Langchain App', description: 'Python Lambda, LangChain with OpenAI backend, HTML/JS frontend on S3, deployed via GitHub Actions to AWS with infrastructure-as-code (SAM).', github: 'https://github.com/GarethLW/lambda-langchain', link: 'http://langchain-ui-garethlw.s3-website.ca-west-1.amazonaws.com', image: langchainAppImg, technologies: ['Python', 'AWS']}
   ]
 
   return (
@@ -39,7 +39,7 @@ export default function Projects(){
       >
         {sample.map(p => (
           <motion.div key={p.title} variants={item}>
-            <ProjectCard title={p.title} description={p.description} github={p.github} link={p.link} image={p.image} />
+            <ProjectCard title={p.title} description={p.description} github={p.github} link={p.link} image={p.image} technologies={p.technologies} />
           </motion.div>
         ))}
       </motion.div>
