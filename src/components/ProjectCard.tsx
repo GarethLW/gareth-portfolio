@@ -77,7 +77,7 @@ const techIcons: Record<string, any> = {
   MongoDB: SiMongodb
 }
 
-export default function ProjectCard({title, description, github, link, image, technologies}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[]}){
+export default function ProjectCard({title, description, github, link, image, technologies, buttonLabel}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[], buttonLabel?:string}){
   return (
     <article className="border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
       {image && <img src={image} alt={title} className="w-full h-48 object-cover rounded mb-3" />}
@@ -113,7 +113,7 @@ export default function ProjectCard({title, description, github, link, image, te
               <polyline points="15 3 21 3 21 9"></polyline>
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
-            View Now
+            {buttonLabel || 'View Now'}
           </a>
         )}
       </div>
