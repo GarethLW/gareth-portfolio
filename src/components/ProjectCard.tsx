@@ -1,6 +1,6 @@
 import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { SiKubernetes, SiAwslambda, SiMongodb } from 'react-icons/si'
+import { SiKubernetes, SiMongodb } from 'react-icons/si'
 import {
   faReact,
   faNodeJs,
@@ -73,7 +73,7 @@ const techIcons: Record<string, any> = {
   StackOverflow: faStackOverflow,
   Azure: faMicrosoft,
   Kubernetes: SiKubernetes,
-  Lambda: SiAwslambda,
+  Lambda: faAws,
   MongoDB: SiMongodb
 }
 
@@ -84,16 +84,19 @@ export default function ProjectCard({title, description, github, link, image, te
       <h3 className="font-semibold">{title}</h3>
       {technologies && technologies.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-2">
-          {technologies.map(tech => (
+          {technologies.map(tech => {
+            const IconComponent = techIcons[tech]
+            return (
             <span key={tech} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded flex items-center gap-1">
-              {techIcons[tech] && (
-                tech === 'Kubernetes' || tech === 'Lambda' || tech === 'MongoDB' ? 
-                  React.createElement(techIcons[tech], { className: 'text-lg', title: tech }) :
-                  <FontAwesomeIcon icon={techIcons[tech]} className="text-lg" title={tech} />
+              {IconComponent && (
+                tech === 'Kubernetes' || tech === 'MongoDB' ? 
+                  <IconComponent className="text-lg" title={tech} /> :
+                  <FontAwesomeIcon icon={IconComponent} className="text-lg" title={tech} />
               )}
               {tech}
             </span>
-          ))}
+            )
+          })}
         </div>
       )}
       <p className="mt-2 text-sm text-gray-600 flex-1">{description}</p>
