@@ -29,7 +29,7 @@ export default function Contact(){
         {email && (
           <a 
             href={`mailto:${email}`}
-            className="ml-2 text-blue-600 hover:underline"
+            className="ml-2 text-gray-700 hover:underline"
           >
             (send email)
           </a>

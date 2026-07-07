@@ -12,7 +12,7 @@ export default function App() {
     <div>
       {/* <Navbar /> */}
       <main className="w-full snap-y snap-mandatory scroll-smooth">
-        <section id="home" className="min-h-screen snap-center flex items-center bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
+        <section id="home" className="min-h-screen snap-center flex items-center bg-gradient-to-b from-white to-gray-100 relative overflow-hidden">
 
 
           <div className="w-full max-w-4xl mx-auto px-4 relative z-10">
@@ -23,14 +23,14 @@ export default function App() {
 
           <ParallaxShape speed={0.5} className="-left-12 -top-8 -z-11">
             <svg width="760" height="760" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="180" cy="180" r="180" fill="#E2E8F0" />
+              <circle cx="180" cy="180" r="180" fill="#d1d5db" />
             </svg>
           </ParallaxShape>
         </section>
-        <section id="about" className="min-h-screen snap-center flex items-center bg-slate-900 text-white relative overflow-hidden">
+        <section id="about" className="min-h-screen snap-center flex items-center bg-gray-900 text-white relative overflow-hidden">
           <ParallaxShape speed={-0.35} className="right-2 top-52 -z-11">
             <svg width="520" height="1520" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="620" height="220" rx="36" fill="#182a41ff" />
+              <rect width="620" height="220" rx="36" fill="#1f2937ff" />
             </svg>
           </ParallaxShape>
           <div className="w-full max-w-4xl mx-auto px-4 relative z-10">
@@ -55,7 +55,7 @@ export default function App() {
             </Reveal>
           </div>
         </section>
-        <section id="contact" className="min-h-screen snap-center flex items-center bg-slate-900 text-white relative overflow-hidden">
+        <section id="contact" className="min-h-screen snap-center flex items-center bg-gray-900 text-white relative overflow-hidden">
 
           <div className="w-full max-w-4xl mx-auto px-4">
             <Reveal delay={0.15}>

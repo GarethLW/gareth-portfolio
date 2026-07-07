@@ -47,7 +47,7 @@ export default function Hero(){
 
   const buttonClass = "inline-block bg-gray-800 text-white px-5 py-3 rounded-md text-sm md:text-base transition-all duration-300 hover:bg-gray-700 hover:scale-105 hover:shadow-lg relative overflow-hidden"
   const spotlightStyle: React.CSSProperties = {
-    background: 'radial-gradient(circle 80px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(158, 56, 56, 0.51), transparent), rgb(59, 64, 134)',
+    background: 'radial-gradient(circle 80px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 90, 90, 0.51), transparent), rgb(1, 31, 78)',
     position: 'relative',
   } as React.CSSProperties & { '--mouse-x'?: string; '--mouse-y'?: string }
 
