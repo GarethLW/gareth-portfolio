@@ -43,7 +43,7 @@ export default function Projects(){
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
-        className="mt-6 grid gap-4 grid-cols-1 md:grid-cols-2"
+        className="mt-6 grid gap-4 grid-cols-1 md:grid-cols-2 md:auto-rows-fr"
       >
         {sample.map(p => (
           <motion.div key={p.title} variants={item}>
