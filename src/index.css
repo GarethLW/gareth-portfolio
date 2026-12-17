@@ -27,3 +27,30 @@ body {
   margin-left: 0.06rem;
   animation: blink 1s steps(1) infinite;
 }
+
+/* Project card hover: teal border highlight plus a soft tint that follows the mouse.
+   --mouse-x / --mouse-y are set by ProjectCard's onMouseMove. */
+.card-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 90, 90, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-spotlight:hover {
+  border-color: rgba(6, 90, 90, 0.55);
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}

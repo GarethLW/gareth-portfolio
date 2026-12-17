@@ -82,8 +82,17 @@ const techIcons: Record<string, any> = {
 const reactIconTechs = ['Kubernetes', 'MongoDB', 'Kotlin']
 
 export default function ProjectCard({title, description, github, link, image, technologies, buttonLabel, joinLink, joinLabel, storeLink, storeLabel}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[], buttonLabel?:string, joinLink?:string, joinLabel?:string, storeLink?:string, storeLabel?:string}){
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    // The card is scaled on hover, so convert screen pixels back to the card's own coordinates.
+    const scaleX = rect.width / e.currentTarget.offsetWidth || 1
+    const scaleY = rect.height / e.currentTarget.offsetHeight || 1
+    e.currentTarget.style.setProperty('--mouse-x', `${(e.clientX - rect.left) / scaleX}px`)
+    e.currentTarget.style.setProperty('--mouse-y', `${(e.clientY - rect.top) / scaleY}px`)
+  }
+
   return (
-    <article className="h-full border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
+    <article onMouseMove={handleMouseMove} className="card-spotlight h-full border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
       {image && <img src={image} alt={title} className="w-full h-48 object-cover rounded mb-3" />}
       <h3 className="font-semibold">{title}</h3>
       {technologies && technologies.length > 0 && (
