@@ -81,7 +81,7 @@ const techIcons: Record<string, any> = {
 
 const reactIconTechs = ['Kubernetes', 'MongoDB', 'Kotlin']
 
-export default function ProjectCard({title, description, github, link, image, technologies, buttonLabel, storeLink, storeLabel}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[], buttonLabel?:string, storeLink?:string, storeLabel?:string}){
+export default function ProjectCard({title, description, github, link, image, technologies, buttonLabel, joinLink, joinLabel, storeLink, storeLabel}:{title:string, description:string, github?:string, link?:string, image?:string, technologies?:string[], buttonLabel?:string, joinLink?:string, joinLabel?:string, storeLink?:string, storeLabel?:string}){
   return (
     <article className="border rounded p-4 shadow-sm bg-white flex flex-col transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 cursor-default">
       {image && <img src={image} alt={title} className="w-full h-48 object-cover rounded mb-3" />}
@@ -104,7 +104,7 @@ export default function ProjectCard({title, description, github, link, image, te
         </div>
       )}
       <p className="mt-2 text-sm text-gray-600 flex-1">{description}</p>
-      <div className="mt-4 flex gap-3">
+      <div className="mt-4 flex flex-wrap gap-3">
         {github && (
           <a href={github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-2 text-sm bg-gray-800 text-white rounded hover:bg-gray-700 transition">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -121,6 +121,12 @@ export default function ProjectCard({title, description, github, link, image, te
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
             {buttonLabel || 'View Now'}
+          </a>
+        )}
+        {joinLink && (
+          <a href={joinLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-2 text-sm bg-blue-700 text-white rounded hover:bg-blue-600 transition">
+            <FontAwesomeIcon icon={faGoogle} />
+            {joinLabel || 'Join Group'}
           </a>
         )}
         {storeLink && (

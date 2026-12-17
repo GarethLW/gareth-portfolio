@@ -138,9 +138,17 @@ function TypewriterHeading({ texts, speed = 80, pause = 750, loop = true }: { te
   const visible = (texts[index] || '').slice(0, pos)
 
   return (
-    <motion.h1 variants={item} className="text-5xl md:text-6xl lg:text-7xl font-extrabold typewriter leading-tight" aria-label={texts.join(' ')}>
-      <span aria-hidden="true">{visible}</span>
-      <span className="cursor" aria-hidden="true">_</span>
+    <motion.h1 variants={item} className="text-5xl md:text-6xl lg:text-7xl font-extrabold typewriter leading-tight grid" aria-label={texts.join(' ')}>
+      {/* Invisible full-length copies share one grid cell with the typed text, so the
+          heading always reserves the height of the longest phrase and the page doesn't jump. */}
+      {texts.map((t) => (
+        <span key={t} aria-hidden="true" className="invisible [grid-area:1/1]">
+          {t}<span className="cursor">_</span>
+        </span>
+      ))}
+      <span aria-hidden="true" className="[grid-area:1/1]">
+        {visible}<span className="cursor">_</span>
+      </span>
     </motion.h1>
   )
 }
